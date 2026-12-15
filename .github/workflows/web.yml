@@ -1,14 +1,9 @@
-name: Build Khuta Web App
+name: Build Khuta Windows App
 on: [workflow_dispatch]
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
+  build-windows:
+    runs-on: windows-latest
     defaults:
       run:
         working-directory: ./mobile
@@ -17,11 +12,11 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-      - run: flutter create --platforms=web .
+      - run: flutter create --platforms=windows .
       - run: flutter pub get
       - run: flutter gen-l10n
-      - run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
-      - uses: actions/upload-pages-artifact@v4
+      - run: flutter build windows --release
+      - uses: actions/upload-artifact@v4
         with:
-          path: mobile/build/web
-      - uses: actions/deploy-pages@v4
+          name: Khuta-Windows
+          path: mobile/build/windows/x64/runner/Release/
