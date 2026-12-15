@@ -13,6 +13,7 @@ jobs:
         with:
           channel: 'stable'
       - run: flutter create --platforms=windows .
+      - run: Add-Content -Path "windows/CMakeLists.txt" -Value "`nadd_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)"
       - run: flutter pub get
       - run: flutter gen-l10n
       - run: flutter build windows --release
